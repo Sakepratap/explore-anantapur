@@ -1,17 +1,39 @@
-import { useEffect, useState } from 'react'
+import {
+  useEffect,
+  useState,
+  useRef
+} from 'react'
 
 export default function Lightning() {
 
   const [flash,
     setFlash] =
     useState(false)
+    const thunderRef =
+  useRef(null)
 
   useEffect(() => {
+thunderRef.current =
+  new Audio(
+    '/sounds/thunder.mp3'
+  )
 
+thunderRef.current.volume =
+  1
     const interval =
       setInterval(() => {
 
+  
         setFlash(true)
+        setTimeout(() => {
+
+  thunderRef.current
+    ?.play()
+    .catch(
+      console.error
+    )
+
+}, 400)
 
         setTimeout(() => {
 
@@ -30,6 +52,7 @@ export default function Lightning() {
 
   if (!flash)
     return null
+  
 
   return (
   <>

@@ -1,18 +1,51 @@
 import { useContext } from 'react'
-import { TourContext }
-from '../context/TourContext'
+import { TourContext } from '../context/TourContext'
 
 export default function LandmarkPopup() {
 
   const {
     focusedLandmark,
     setFocusedLandmark
-  } = useContext(
-    TourContext
-  )
+  } = useContext(TourContext)
 
-  if (!focusedLandmark)
-    return null
+  const landmarkData = {
+
+    'Tower Clock': {
+      image: '/images/tower-clock.png',
+      description: '🕰 One of the most famous landmarks in Anantapur.',
+      location: '📍 Tower Clock Circle'
+    },
+
+    'DMart': {
+      image: '/images/dmart.png',
+      description: '🏬 Popular shopping destination for families.',
+      location: '📍 Anantapur'
+    },
+
+    'Hospital': {
+      image: '/images/govt-hospital.png',
+      description: '🏥 Major healthcare center serving the city.',
+      location: '🚑 Emergency Services Available'
+    },
+
+    'PVKK': {
+      image: '/images/pvkk.png',
+      description: '🎓 Premier educational institution in Anantapur.',
+      location: '📍 PVKK Campus'
+    },
+
+    'Ambedkar Flyover': {
+      image: '/images/ambedkar-flyover.png',
+      description: '🌉 Important city flyover improving traffic flow.',
+      location: '📍 Ambedkar Circle'
+    }
+
+  }
+
+  if (!focusedLandmark) return null
+
+  const landmark =
+    landmarkData[focusedLandmark]
 
   return (
 
@@ -24,85 +57,93 @@ export default function LandmarkPopup() {
         transform:
           'translate(-50%, -50%)',
 
-        background: 'rgba(0,0,0,0.95)',
+        background:
+          'rgba(20,20,30,0.75)',
+        
 
-        padding: '25px',
+        backdropFilter:
+          'blur(12px)',
 
-        borderRadius: '12px',
+        padding: '20px',
+
+        borderRadius: '20px',
 
         zIndex: 999999,
 
-        width: '350px'
+        width: '450px',
+
+        border:
+          '1px solid rgba(255,215,0,0.3)',
+
+        boxShadow:
+          '0 0 30px rgba(255,215,0,0.25)',
+
+        animation:
+          'fadeIn 0.4s ease'
       }}
     >
 
+      <img
+        src={landmark?.image}
+        alt={focusedLandmark}
+        style={{
+          width: '100%',
+          height: '220px',
+          objectFit: 'cover',
+          borderRadius: '12px',
+          marginBottom: '15px'
+        }}
+      />
+
       <h2
-  style={{
-    color: '#ffd700'
-  }}
->
-  {focusedLandmark}
-</h2>
-{
-  focusedLandmark ===
-  'Tower Clock' && (
+        style={{
+          color: '#ffd700',
+           fontSize: '2rem',
+          marginBottom: '10px'
+        }}
+      >
+        {focusedLandmark}
+      </h2>
 
-    <img
-      src="/images/tower-clock.png"
-      alt="Tower Clock"
-      style={{
-        width: '90%',
-        borderRadius: '5px',
-        marginBottom: '5px'
-      }}
-    />
+      <p
+        style={{
+          color: '#ffffff',
+          lineHeight: '1.6'
+        }}
+      >
+        {landmark?.description}
+      </p>
 
-  )
-}
-
-      
-  {
-  focusedLandmark ===
-  'Tower Clock' && (
-    <>
-      <p>🕰 Famous city landmark</p>
-      <p>📍 Tower Clock Circle</p>
-    </>
-  )
-}
-
-{
-  focusedLandmark ===
-  'DMart' && (
-    <>
-      <p>🏬 Popular shopping destination</p>
-      <p>📍 Anantapur</p>
-    </>
-  )
-}
-
-{
-  focusedLandmark ===
-  'Hospital' && (
-    <>
-      <p>🏥 Major healthcare center</p>
-      <p>🚑 Emergency services</p>
-    </>
-  )
-}
+      <p
+        style={{
+          color: '#cccccc',
+          marginTop: '10px'
+        }}
+      >
+        {landmark?.location}
+      </p>
 
       <button
-       onClick={() => {
-
-  setFocusedLandmark(
-    null
-  )
-
-}}
+        onClick={() =>
+          setFocusedLandmark(null)
+        }
+        style={{
+          marginTop: '20px',
+          width: '100%',
+          padding: '12px',
+          border: 'none',
+          borderRadius: '10px',
+          background: '#ffd700',
+          color: '#000',
+          fontWeight: 'bold',
+          cursor: 'pointer'
+        
+        }}
       >
         Close
       </button>
 
     </div>
+
   )
 }

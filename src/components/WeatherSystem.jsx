@@ -3,27 +3,32 @@ import { Sky } from '@react-three/drei'
 import Rain from './Rain'
 import Lightning from './Lightning'
 
-export default function WeatherSystem() {
+export default function
+WeatherSystem({
+  isNight
+}) {
 
   return (
     <>
 
       <fog
-        attach="fog"
-        args={[
-          '#0d1117',
-          20,
-          150
-        ]}
-      />
+  attach="fog"
+  args={[
+    isNight
+      ? '#050816'
+      : '#d0e6ff',
+    20,
+    150
+  ]}
+/>
 
       <Sky
         distance={450000}
-        sunPosition={[
-          -20,
-          -10,
-          -20
-        ]}
+        sunPosition={
+  isNight
+    ? [-100,-100,-100]
+    : [-20,-10,-20]
+}
         turbidity={10}
         rayleigh={2}
         mieCoefficient={0.005}
@@ -32,7 +37,8 @@ export default function WeatherSystem() {
 
       <Rain />
 
-      <Lightning />
+      <Lightning
+/>
 
     </>
   )

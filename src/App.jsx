@@ -1,3 +1,7 @@
+import LoadingScreen
+from './components/LoadingScreen'
+import IntroOverlay
+from './components/IntroOverlay'
 import { useEffect, useState } from 'react'
 import Lenis from 'lenis'
 import gsap from 'gsap'
@@ -23,18 +27,42 @@ import ThreeScene from './components/ThreeScene'
 import { landmarks } from './data/landmarks'
 import { TourProvider,TourContext } from './context/TourContext'
 import { useContext } from 'react'
+import useActiveSection
+from './hooks/useActiveSection'
+import SoundController
+from './components/SoundController'
 
 function AppContent() {
   const {
   showJourneyComplete,
   setShowJourneyComplete
 } = useContext(TourContext)
-
+const activeSection =
+  useActiveSection()
   const [isNight, setIsNight] =
     useState(false)
+    const [
+  soundEnabled,
+  setSoundEnabled
+] = useState(false)
     const [show3D, setShow3D] =
   useState(false)
-
+  const [
+  showLoading,
+  setShowLoading
+] = useState(true)
+const [
+  showIntro,
+  setShowIntro
+] = useState(false)
+const [
+  rainEnabled,
+  setRainEnabled
+] = useState(false)
+const [
+  lightningFlash,
+  setLightningFlash
+] = useState(false)
   useEffect(() => {
 
     const lenis = new Lenis()
@@ -77,7 +105,6 @@ function AppContent() {
       )
 
     }
-
     window.addEventListener(
       'scroll',
       handleScroll
@@ -95,16 +122,60 @@ function AppContent() {
     }
 
   }, [])
+  useEffect(() => {
 
+  if (
+    activeSection ===
+    'DMart'
+  ) {
+
+    setShowJourneyComplete(
+      true
+    )
+
+  }
+
+}, [
+  activeSection,
+  setShowJourneyComplete
+])
+if (showLoading) {
+
+  return (
+    <LoadingScreen
+      onFinish={() => {
+
+  setShowLoading(false)
+
+  setShowIntro(true)
+
+  setTimeout(() => {
+
+    setShowIntro(false)
+
+  }, 3000)
+
+}}
+    />
+  )
+
+}
   return (
 
     <div
       className={
+        
         isNight
           ? 'app night-mode'
           : 'app'
       }
-    >
+      
+      
+    >{
+  showIntro && (
+    <IntroOverlay />
+  )
+}
 
      <div className="progress-bar"></div>
 
@@ -126,6 +197,30 @@ function AppContent() {
   
 )}
 <LandmarkPopup />
+<JourneyComplete
+  show={showJourneyComplete}
+  onRestart={() => {
+
+    setShowJourneyComplete(
+      false
+    )
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    })
+
+  }}
+/>
+<SoundController
+  soundEnabled={
+    soundEnabled
+  }
+  isNight={isNight}
+  rainEnabled={
+    rainEnabled
+  }
+/>
 <section
   style={{
     height: '100vh'
@@ -150,6 +245,17 @@ function AppContent() {
           landmarks and stories
           of Anantapur.
         </p>
+        <button
+  onClick={() =>
+    setRainEnabled(
+      !rainEnabled
+    )
+  }
+>
+  {rainEnabled
+    ? '🌧 Rain Off'
+    : '🌧 Rain On'}
+</button>
 
         <button
           onClick={() => {
@@ -183,6 +289,19 @@ function AppContent() {
               : '🌙 Night'
           }
         </button>
+        <button
+  onClick={() =>
+    setSoundEnabled(
+      !soundEnabled
+    )
+  }
+>
+  {
+    soundEnabled
+      ? '🔇 Sound Off'
+      : '🔊 Sound On'
+  }
+</button>
 
         <div
           className="
@@ -209,7 +328,9 @@ function AppContent() {
           height: '100vh'
         }}
       >
-        <ThreeScene />
+        <ThreeScene
+  isNight={isNight}
+/>
       </section>
 
       {/* LANDMARKS */}

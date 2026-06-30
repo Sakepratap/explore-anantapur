@@ -17,16 +17,24 @@ export function TourProvider({
   showJourneyComplete,
   setShowJourneyComplete
 ] = useState(false)
-
+const [
+  visitedLandmarks,
+  setVisitedLandmarks
+] = useState([])
   return (
     <TourContext.Provider
       value={{
   currentLandmark,
   setCurrentLandmark,
- focusedLandmark,
+
+  focusedLandmark,
   setFocusedLandmark,
+
   showJourneyComplete,
-  setShowJourneyComplete
+  setShowJourneyComplete,
+
+  visitedLandmarks,
+  setVisitedLandmarks
 }}
     >
       {children}

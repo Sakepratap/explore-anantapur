@@ -1,6 +1,7 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useContext } from 'react'
 import { TourContext } from '../context/TourContext'
+import { useRef } from 'react'
 
 export default function CameraController({
   droneMode,
@@ -10,7 +11,8 @@ export default function CameraController({
 }) {
 
   const { camera } = useThree()
-
+const introDone =
+  useRef(false)
   const {
     focusedLandmark
   } = useContext(
@@ -18,6 +20,36 @@ export default function CameraController({
   )
 
   useFrame(() => {
+if (
+  !introDone.current
+) {
+
+  camera.position.y +=
+    (50 - camera.position.y) * 0.01
+
+  camera.position.z +=
+    (50 - camera.position.z) * 0.01
+
+  camera.lookAt(
+    20,
+    0,
+    0
+  )
+
+  if (
+    Math.abs(
+      camera.position.y -
+      50
+    ) < 1
+  ) {
+
+    introDone.current =
+      true
+
+  }
+
+  return
+}
 
     // Tower Clock Focus
 

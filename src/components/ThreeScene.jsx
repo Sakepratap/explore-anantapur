@@ -471,7 +471,9 @@ const TOUR_POINTS = [
   { x: 32, name: 'Hospital' },
   { x: 40, name: 'DMart' }
 ]
-export default function ThreeScene() {
+export default function ThreeScene({
+  isNight
+}) {
   const {
   setFocusedLandmark
 } = useContext(
@@ -548,11 +550,19 @@ useEffect(() => {
 </button>
    <Canvas
   camera={{
-      position: [60, 50, 60],
+      position: [0, 150, 150],
     fov: 60
   }}
-><WeatherSystem />
-      <ambientLight intensity={1} />
+><WeatherSystem
+  isNight={isNight}
+/>
+      <ambientLight
+  intensity={
+    isNight
+      ? 0.25
+      : 1
+  }
+/>
       <CameraController
   droneMode={droneMode}
   autoTour={autoTour}
@@ -562,8 +572,11 @@ useEffect(() => {
 
 <directionalLight
   position={[30,20,5]}
-  intensity={3}
-  color="#9fa8da"
+  intensity={
+  isNight
+    ? 0.3
+    : 2
+}
 />
 
 <directionalLight
