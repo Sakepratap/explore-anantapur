@@ -1,0 +1,89 @@
+import { useState } from 'react'
+import { Text } from '@react-three/drei'
+
+function HoverSpot({
+  position,
+  name
+}) {
+
+  const [hovered,
+    setHovered] =
+    useState(false)
+
+  return (
+    <group>
+
+      <mesh
+        position={position}
+        onPointerOver={() =>
+          setHovered(true)
+        }
+        onPointerOut={() =>
+          setHovered(false)
+        }
+      >
+        <boxGeometry
+          args={[10,20,10]}
+        />
+
+        <meshBasicMaterial
+          transparent
+          opacity={0}
+        />
+      </mesh>
+
+      {
+        hovered && (
+
+          <Text
+            position={[
+              position[0],
+              position[1] + 15,
+              position[2]
+            ]}
+            fontSize={2}
+            color="yellow"
+          >
+            {name}
+          </Text>
+
+        )
+      }
+
+    </group>
+  )
+}
+
+export default function HoverLabels() {
+
+  return (
+    <>
+
+      <HoverSpot
+        position={[-2,15,19]}
+        name="PVKK"
+      />
+
+      <HoverSpot
+        position={[16,15,0]}
+        name="Flyover"
+      />
+
+      <HoverSpot
+        position={[50,15,25]}
+        name="Hospital"
+      />
+
+      <HoverSpot
+        position={[50,15,-18]}
+        name="DMart"
+      />
+
+      <HoverSpot
+        position={[24,15,-8]}
+        name="Tower Clock"
+      />
+
+    </>
+  )
+}
