@@ -25,6 +25,7 @@ export default function FlyoverModel({
     <primitive
       object={scene}
       position={position}
+      rotation={[0, Math.PI / 2, 0]}
       scale={20}
     />
 

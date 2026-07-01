@@ -24,6 +24,7 @@ return (
   <primitive
     object={scene}
     position={position}
+    rotation={[0, Math.PI, 0]}
     scale={30}
   />
 

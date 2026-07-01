@@ -60,29 +60,37 @@ export default function HoverLabels() {
     <>
 
       <HoverSpot
-        position={[-2,15,19]}
+        position={[-30, 5, 15]}
         name="PVKK"
       />
 
       <HoverSpot
-        position={[16,15,0]}
+        position={[20, 5, -0]}
         name="Flyover"
       />
 
       <HoverSpot
-        position={[50,15,25]}
+        position={[60, 5, 15]}
         name="Hospital"
       />
 
       <HoverSpot
-        position={[50,15,-18]}
+        position={[-15, 5, -50]}
         name="DMart"
       />
 
       <HoverSpot
-        position={[24,15,-8]}
+        position={[65, 5, -50]}
         name="Tower Clock"
       />
+      <HoverSpot
+  position={[40, 5, -66]}
+  name="ISKCON Temple"
+/>
+<HoverSpot
+  position={[0, 5, 0]}
+  name="Rudrampeta"
+/>
 
     </>
   )

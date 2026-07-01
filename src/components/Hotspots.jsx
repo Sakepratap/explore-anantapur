@@ -16,7 +16,7 @@ export default function Hotspots() {
 
       {/* PVKK */}
       <mesh
-        position={[-2, 15, 19]}
+        position={[-30, 5, 15]}
         onClick={() =>
           setFocusedLandmark(
             'PVKK'
@@ -31,10 +31,25 @@ export default function Hotspots() {
           opacity={0}
         />
       </mesh>
-
+<mesh
+  position={[8,15,0]}
+  onClick={() =>
+    setFocusedLandmark(
+      'Rudrampeta'
+    )
+  }
+>
+  <boxGeometry
+    args={[0, 5, 0]}
+  />
+  <meshBasicMaterial
+    transparent
+    opacity={0}
+  />
+</mesh>
       {/* Flyover */}
       <mesh
-        position={[16,15,0]}
+        position={[20, 5, -0]}
         onClick={() =>
           setFocusedLandmark(
             'Ambedkar Flyover'
@@ -52,7 +67,7 @@ export default function Hotspots() {
 
       {/* Hospital */}
       <mesh
-        position={[50,15,25]}
+        position={[60, 5, 15]}
         onClick={() =>
           setFocusedLandmark(
             'Hospital'
@@ -70,7 +85,7 @@ export default function Hotspots() {
 
       {/* DMart */}
       <mesh
-        position={[50,15,-18]}
+        position={[-15, 5, -50]}
         onClick={() =>
           setFocusedLandmark(
             'DMart'
@@ -88,7 +103,7 @@ export default function Hotspots() {
 
       {/* Tower Clock */}
       <mesh
-        position={[24,15,-8]}
+        position={[65, 5, -50]}
         onClick={() =>
           setFocusedLandmark(
             'Tower Clock'
@@ -103,7 +118,38 @@ export default function Hotspots() {
           opacity={0}
         />
       </mesh>
-
+<mesh
+  position={[40, 5, -66]}
+  onClick={() =>
+    setFocusedLandmark(
+      'ISKCON Temple'
+    )
+  }
+>
+  <boxGeometry
+    args={[12,20,12]}
+  />
+  <meshBasicMaterial
+    transparent
+    opacity={0}
+  />
+</mesh>
+<mesh
+  position={[8,15,0]}
+  onClick={() =>
+    setFocusedLandmark(
+      'Rudrampeta'
+    )
+  }
+>
+  <boxGeometry
+    args={[12,20,12]}
+  />
+  <meshBasicMaterial
+    transparent
+    opacity={0}
+  />
+</mesh>
     </>
   )
 }

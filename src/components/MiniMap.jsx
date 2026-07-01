@@ -3,12 +3,13 @@ function MiniMap({ currentLandmark }) {
     <div className="mini-map">
       <h3>🗺️ Route</h3>
 
-      <div>🏫 PVKK</div>
-      <div>🌉 Flyover</div>
-      <div>🕰️ Tower Clock</div>
-      <div>🏥 Hospital</div>
-      <div>🏬 DMart</div>
-
+   <div>🏫 PVKK</div>
+<div>📍 Rudrampeta</div>
+<div>🌉 Ambedkar Flyover</div>
+<div>🏥 Govt Hospital</div>
+<div>🕰️ Tower Clock</div>
+<div>🛕 ISKCON</div>
+<div>🏬 DMart</div>
       <hr />
 
       <strong>

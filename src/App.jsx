@@ -32,6 +32,7 @@ from './hooks/useActiveSection'
 import SoundController
 from './components/SoundController'
 
+
 function AppContent() {
   const {
   showJourneyComplete,
@@ -193,9 +194,11 @@ if (showLoading) {
 
     <Bike />
     <Road />
+
   </>
   
 )}
+
 <LandmarkPopup />
 <JourneyComplete
   show={showJourneyComplete}

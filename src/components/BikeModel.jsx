@@ -6,18 +6,26 @@ import { TourContext } from '../context/TourContext'
 
 const landmarks = [
   { x: 0, name: 'PVKK' },
-  { x: 8, name: 'Rudrampeta' },
-  { x: 16, name: 'Ambedkar Flyover' },
-  { x: 24, name: 'Tower Clock' },
-  { x: 40, name: 'Tower Clock' }
-]
 
+  { x: 8, name: 'Rudrampeta' },
+
+  { x: 16, name: 'Ambedkar Flyover' },
+
+  { x: 24, name: 'Govt Hospital' },
+
+  { x: 32, name: 'Tower Clock' },
+
+  { x: 40, name: 'ISKCON' },
+
+  { x: 48, name: 'DMart' }
+]
 export default function BikeModel() {
 
   const { scene } =
     useGLTF('/models/Motorcycle.glb')
 
   const bikeRef = useRef()
+  
 
   const lastLandmarkRef =
     useRef('')
@@ -32,15 +40,15 @@ export default function BikeModel() {
 
   useFrame(() => {
 
-    if (!bikeRef.current) return
+
+bikeRef.current.position.x += 0.02
 
     // Bike Movement
-    bikeRef.current.position.x += 0.02
-    window.bikePosition =
+   window.bikePosition =
   bikeRef.current.position.x
-
+ 
     // Restart Journey
-    if (bikeRef.current.position.x > 40) {
+   if (bikeRef.current.position.x > 48) {
 
   setShowJourneyComplete(true)
 
@@ -58,7 +66,7 @@ export default function BikeModel() {
         Math.abs(
           bikeRef.current.position.x -
           place.x
-        ) < 0.2 &&
+        ) < 0.5 &&
 
         lastLandmarkRef.current !==
         place.name
@@ -87,7 +95,7 @@ export default function BikeModel() {
       ref={bikeRef}
       object={scene}
       scale={0.20}
-      position={[0, 0, 0]}
+      position={[-35, 0, 0]}
       rotation={[0, Math.PI / 2, 0]}
     />
   )

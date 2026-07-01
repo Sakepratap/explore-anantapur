@@ -5,6 +5,8 @@ import FlyoverModel from './FlyoverModel'
 import HospitalModel from './HospitalModel'
 import DMartModel from './DMartModel'
 import TowerClockModel from './TowerClockModel'
+import RudrampetaModel from './RudrampetaModel'
+import IskconModel from './IskconModel'
 
 export default function CityModels() {
 
@@ -12,26 +14,20 @@ export default function CityModels() {
 
     <Suspense fallback={null}>
 
-      <PVKKModel
-        position={[-2, 5, 19]}
-      />
+<PVKKModel position={[-30, 5, 15]} />
 
-      <FlyoverModel
-        position={[16, 5, 0]}
-      />
+<RudrampetaModel position={[0, 5, 0]} />
 
-      <HospitalModel
-        position={[50, 8, 25]}
-      />
+<FlyoverModel position={[20, 5, -0]} />
 
-      <DMartModel
-        position={[50, 5, -18]}
-      />
+<HospitalModel position={[60, 5, 15]} />
 
-      <TowerClockModel
-        position={[24, 8, -8]}
-      />
 
+<TowerClockModel position={[65, 5, -50]} />
+
+<IskconModel position={[40, 5, -66]} />
+
+<DMartModel position={[-15, 5, -50]} />
     </Suspense>
 
   )

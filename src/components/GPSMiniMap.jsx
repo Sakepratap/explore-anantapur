@@ -6,14 +6,15 @@ export default function GPSMiniMap() {
   const {
     currentLandmark
   } = useContext(TourContext)
-
-  const landmarks = [
-    'PVKK',
-    'Rudrampeta',
-    'Ambedkar Flyover',
-    'Tower Clock',
-    'DMart'
-  ]
+const landmarks = [
+  'PVKK',
+  'Rudrampeta',
+  'Ambedkar Flyover',
+  'Govt Hospital',
+  'Tower Clock',
+  'ISKCON',
+  'DMart'
+]
 
   const currentIndex =
     landmarks.indexOf(
@@ -60,7 +61,11 @@ export default function GPSMiniMap() {
             className="bike-marker"
             style={{
               left:
-                `${currentIndex * 20}%`
+  `${
+    (currentIndex /
+      (landmarks.length - 1))
+      * 100
+  }%`
             }}
           >
             🏍️

@@ -1,3 +1,4 @@
+
 import { Canvas } from '@react-three/fiber'
 import {
   useRef,
@@ -36,6 +37,7 @@ import WeatherSystem
 from './WeatherSystem'
 import CameraController
 from './CameraController'
+
 
 const places = [
   { name: 'PVKK', position: [0, 1, 0] },
@@ -81,6 +83,120 @@ function LandmarkPin({ position, name }) {
     </>
   )
 }
+
+function Road() {
+  return (
+    <group>
+
+      {/* Main Road */}
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, 0.01, 0]}
+      >
+        <planeGeometry
+          args={[8, 120]}
+        />
+        <meshStandardMaterial
+          color="#2f2f2f"
+        />
+      </mesh>
+
+      {/* Center Yellow Line */}
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, 0.02, 0]}
+      >
+        <planeGeometry
+          args={[0.25, 120]}
+        />
+        <meshStandardMaterial
+          color="yellow"
+        />
+      </mesh>
+
+      {/* Left White Line */}
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[-3.5, 0.02, 0]}
+      >
+        <planeGeometry
+          args={[0.15, 120]}
+        />
+        <meshStandardMaterial
+          color="white"
+        />
+      </mesh>
+
+      {/* Right White Line */}
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[3.5, 0.02, 0]}
+      >
+        <planeGeometry
+          args={[0.15, 120]}
+        />
+        <meshStandardMaterial
+          color="white"
+        />
+      </mesh>
+      
+      {/* hosital to towerclock*/}
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[60, 0.01, -25]}
+      >
+        <planeGeometry
+          args={[8, 50]}
+        />
+        <meshStandardMaterial
+          color="#2f2f2f"
+        />
+      </mesh>
+       {/* towerclock t iskcn */}
+ <mesh
+        rotation={[-Math.PI / 2, 0, 300]}s
+        position={[30, 0.01, -50]}
+      >
+        <planeGeometry
+          args={[8, 60]}
+        />
+        <meshStandardMaterial
+          color="#2f2f2f"
+        />
+      </mesh>
+
+ {/* Rudrameta t hsital */}
+       <mesh
+        rotation={[-Math.PI / 2, 0, 300]}s
+        position={[30, 0.01, 0]}
+      >
+        <planeGeometry
+          args={[8, 60]}
+        />
+        <meshStandardMaterial
+          color="#2f2f2f"
+        />
+      </mesh>
+       {/* vkk t rudrameta */}
+      <mesh
+        rotation={[-Math.PI / 2, 0, 300]}s
+        position={[-20, 0.01, 0]}
+      >
+        <planeGeometry
+          args={[8, 60]}
+        />
+        <meshStandardMaterial
+          color="#2f2f2f"
+        />
+      </mesh>
+
+
+    </group>
+    
+  )
+}
+  
+
 function Tree({ position }) {
   return (
     <group position={position}>
@@ -100,29 +216,7 @@ function Tree({ position }) {
     </group>
   )
 }
-function Road() {
-  return (
-    <group>
 
-      <mesh
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[30, 0, 0]}
-      >
-        <planeGeometry args={[120, 6]} />
-        <meshStandardMaterial color="#333" />
-      </mesh>
-
-      <mesh
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[60, 0.02, 0]}
-      >
-        <planeGeometry args={[120, 0.2]} />
-        <meshStandardMaterial color="white" />
-      </mesh>
-
-    </group>
-  )
-}
 function TowerClock({ position }) {
   return (
     <group position={position}>
@@ -215,6 +309,7 @@ function Hospital({ position }) {
       </mesh>
       <Text
   position={[0, 8, 0]}
+  
   fontSize={0.8}
   color="white"
 >
@@ -305,7 +400,8 @@ function Car({ startX, z }) {
     </mesh>
   )
 }
-function StreetLight({ position }) {
+function StreetLight({ position,isNight }) {
+ 
   return (
     <group position={position}>
 
@@ -319,12 +415,13 @@ function StreetLight({ position }) {
       </mesh>
 
       <pointLight
-        position={[0,6,0]}
-        intensity={5}
-        distance={20}
-        color="#fff3b0"
-      />
-
+  position={[0,8,0]}
+  intensity={
+    isNight ? 4 : 0
+  }
+  distance={20}
+  color="#ffd700"
+/>
       <mesh position={[0,6,0]}>
         <sphereGeometry
           args={[0.3]}
@@ -556,13 +653,10 @@ useEffect(() => {
 ><WeatherSystem
   isNight={isNight}
 />
-      <ambientLight
-  intensity={
-    isNight
-      ? 0.25
-      : 1
-  }
+     <ambientLight
+  intensity={0.05}
 />
+
       <CameraController
   droneMode={droneMode}
   autoTour={autoTour}
@@ -584,8 +678,8 @@ useEffect(() => {
   intensity={1}
   color="#ff6b35"
 />
-<axesHelper args={[20]} />
-<gridHelper args={[200, 50]} />
+{/* <axesHelper args={[20]} /> */}
+{/* <gridHelper args={[200, 50]} /> */}
 
 <Ground />
       <Ground />
@@ -595,14 +689,42 @@ useEffect(() => {
   <boxGeometry args={[2,2,2]} />
   <meshStandardMaterial color="hotpink" />
 </mesh>
+<Car
+  startX={-60}
+  z={2}
+/>
+{/*
+<Car
+  startX={-20}
+  z={-2}
+/>
+
+<Car
+  startX={20}
+  z={2}
+/>
 <Car startX={-10} z={2} />
 <Car startX={10} z={-2} />
-<Car startX={30} z={2} />
-<StreetLight position={[5,0,8]} /> 
-<StreetLight position={[15,0,-8]} />
-<StreetLight position={[25,0,8]} />
-<StreetLight position={[35,0,-8]} />
-     
+<Car startX={30} z={2} />*/}
+<StreetLight
+  position={[5,0,8]}
+  isNight={isNight}
+/>
+
+<StreetLight
+  position={[15,0,-8]}
+  isNight={isNight}
+/>
+
+<StreetLight
+  position={[25,0,8]}
+  isNight={isNight}
+/>
+
+<StreetLight
+  position={[35,0,-8]}
+  isNight={isNight}
+/>
 <TrafficSignal
   position={[20, 0, 8]}
 />

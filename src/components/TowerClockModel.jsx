@@ -11,7 +11,7 @@ import {
 } from '../context/TourContext'
 
 export default function TowerClockModel({
-  position
+  position,isNight
 }) {
     const [showLabel,
   setShowLabel] =
@@ -55,15 +55,29 @@ export default function TowerClockModel({
 
   return (
   <group>
-
+ <pointLight
+  position={[
+    position[0],
+    position[1] + 15,
+    position[2]
+  ]}
+  intensity={
+    isNight ? 6 : 0
+  }
+  color="#ffcc00"
+  distance={40}
+/>
     <primitive
       object={scene}
       position={position}
       scale={30}
+      
        onPointerOver={() =>
     setIsHovered(true)
+    
 
   }
+  
   onPointerOut={() =>
     setIsHovered(false)
   }
@@ -107,6 +121,7 @@ outlineWidth={0.05}
 
       )
     }
+    
 
   </group>
 )
